@@ -7,7 +7,7 @@
     </title>
     <description>
         <en><![CDATA[Description: Crane auto-aim for the Rottne H21D harvester: hold one key and the crane swings to the tree, cuts it and lifts it, ready to back out.
-Hotkeys: Q (hold): aim the crane at the tree and fell it. Left Shift+Q: centre the crane. O (the game's own auto-aim key) aims only. Controller: none by default for Q and Left Shift+Q, set them under Settings > Controls.
+Hotkeys: Q (hold): aim the crane at the tree and fell it. Left Shift+Q: center the crane. O (the game's own auto-aim key) aims only. Controller: none by default for Q and Left Shift+Q, set them under Settings > Controls.
 GitHub: https://github.com/DTM-Mods/FS25_AssistedTreeFelling
 
 Requires the mod Rottne H21D Steep Slope Pack (FS25_Rottne_Pack); without it this mod does nothing.
@@ -15,7 +15,7 @@ Requires the mod Rottne H21D Steep Slope Pack (FS25_Rottne_Pack); without it thi
 Drive up to a tree: a ring shows on the tree you can fell (yellow = in reach, green = head on the tree, red = too thick or not allowed).
 Hold Q: the crane swings to the tree, reaches in, lowers the head until it touches the ground, cuts the tree and lifts it (saw about 2.25 m above the ground), ready to back out. Let go of Q to stop at any time.
 O (the game's own auto-aim key) aims only, so you can cut yourself.
-Left Shift + Q: centre the crane. Folds the telescope, arms and head back to their start position, then swings crane and cab back to straight ahead.
+Left Shift + Q: center the crane. Folds the telescope, arms and head back to their start position, then swings crane and cab back to straight ahead.
 Uses the game's own auto-aim, with the base-game John Deere 1270G settings.
 
 Changelog 1.2.6.3:
@@ -64,6 +64,6 @@ Changelog 1.2.6.3:
 
     <l10n>
         <text name="input_ATF_AUTO_FELL"><en>Auto-aim crane at tree (hold)</en></text>
-        <text name="input_ATF_RETURN"><en>Centre crane</en></text>
+        <text name="input_ATF_RETURN"><en>Center crane</en></text>
     </l10n>
 </modDesc>

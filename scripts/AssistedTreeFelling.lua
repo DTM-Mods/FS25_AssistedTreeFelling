@@ -9,7 +9,7 @@ AssistedTreeFelling = {}
 AssistedTreeFelling.MOD_DIR = g_currentModDirectory
 AssistedTreeFelling.MOD_NAME = g_currentModName
 
--- Left Shift+Q centre position per vehicle XML (lower case). Angles in degrees, telescope in metres.
+-- Left Shift+Q center position per vehicle XML (lower case). Angles in degrees, telescope in meters.
 -- Joints without an entry go to their start position from the vehicle XML.
 -- h21d_706.xml: the user's own position, read from the server save (Downloads/savegame1(3).zip, vehicles.xml) on 2026-11-07
 -- (photo pose: head low, arm out in front). Swing kept at 0 (save had -0.32).
@@ -96,7 +96,7 @@ AutomaticArmControlHarvester.onRegisterActionEvents = function(self, isActiveFor
             g_inputBinding:setActionEventActive(actionEventId, false)
         end
 
-        -- Left Shift+Q: centre the crane (always available)
+        -- Left Shift+Q: center the crane (always available)
         _, actionEventId = self:addActionEvent(spec.actionEvents, InputAction.ATF_RETURN, self, AssistedTreeFelling.actionEventReturn, false, true, false, true, nil)
         if actionEventId ~= nil then
             g_inputBinding:setActionEventTextPriority(actionEventId, GS_PRIO_NORMAL)
@@ -105,8 +105,8 @@ AutomaticArmControlHarvester.onRegisterActionEvents = function(self, isActiveFor
 end
 
 
--- Centre the crane: every aim joint back to its start position from the vehicle XML (as when unfolded).
--- First telescope / arms / head, then the swing (so it doesn't sweep round stretched out). Full speed.
+-- Center the crane: every aim joint back to its start position from the vehicle XML (as when unfolded).
+-- First telescope / arms / head, then the swing (so it doesn't sweep around stretched out). Full speed.
 AssistedTreeFelling.RETURN_TIMEOUT = 30000      -- ms, give up after this
 AssistedTreeFelling.RETURN_IDLE_FRAMES = 10     -- frames with every joint at its target before it counts as done
 AssistedTreeFelling.RETURN_ANGLE_TOLERANCE = math.rad(0.5)  -- a turning joint counts as there within half a degree
@@ -128,7 +128,7 @@ function AssistedTreeFelling.startReturn(self, noEventSend)
 end
 
 -- returns true while the tool still has to move
--- target: rotation in degrees / translation in metres from AssistedTreeFelling.CENTRE, or nil = start position from the vehicle XML
+-- target: rotation in degrees / translation in meters from AssistedTreeFelling.CENTRE, or nil = start position from the vehicle XML
 local function moveToolToStart(self, tool, target)
     if tool == nil then
         return false
@@ -210,7 +210,7 @@ AutomaticArmControlHarvester.onUpdate = function(self, dt, isActiveForInput, isA
 end
 
 
--- Left Shift+Q from a client in multiplayer: tell the server to centre the crane
+-- Left Shift+Q from a client in multiplayer: tell the server to center the crane
 -- Q held/released from a client in multiplayer: tell the server (it does the cut and the lift)
 ATFFellEvent = {}
 local ATFFellEvent_mt = Class(ATFFellEvent, Event)
@@ -302,7 +302,7 @@ end
 
 -- Swing (X alignment) done from the live head position, seen from above.
 -- The game's own X alignment assumes the swing tool turns about its local Y axis (John Deere);
--- the Rottne's craneYRotDummy turns about its local Z axis, so the game's maths puts the head beside the tree.
+-- the Rottne's craneYRotDummy turns about its local Z axis, so the game's math puts the head beside the tree.
 function AssistedTreeFelling.doSwingAlignment(self, swingTool, tx, tz, direction)
     local spec = self.spec_automaticArmControlHarvester
     -- Aim with the crane tip (xAlignment referenceNode, above the head's loose joint), NOT the hanging head:
@@ -473,7 +473,7 @@ AutomaticArmControlHarvester.doTreeArmAlignment = function(self, tx, ty, tz, dir
 
     local spec = self.spec_automaticArmControlHarvester
 
-    -- aiming cancels centring the crane
+    -- aiming cancels centering the crane
     self.atfReturnActive = false
 
     -- after the Q cut: no more aiming until Q is let go (the tree is in the head now)
@@ -554,7 +554,7 @@ AutomaticArmControlHarvester.doTreeArmAlignment = function(self, tx, ty, tz, dir
         local hx, hy, hz = getWorldTranslation(spec.yAlignment.referenceNode)
         local toTrunk = MathUtil.vector2Length(hx - tx, hz - tz) - (spec.lastRadius or 0)
 
-        -- no progress towards the trunk -> stop
+        -- no progress toward the trunk -> stop
         if spec.atfBestToTrunk == nil or toTrunk < spec.atfBestToTrunk - AssistedTreeFelling.NO_PROGRESS_DISTANCE then
             spec.atfBestToTrunk = toTrunk
             spec.atfBestToTrunkTime = g_time
@@ -632,7 +632,7 @@ AssistedTreeFelling.LIFT_HEIGHT = 2.25         -- m, saw above the ground after 
 -- "I don't care where the saw is"). Measured on the head itself: short rays straight up from the ground on a grid under the
 -- head; the closest hit on the head's own part = the gap. UNTESTED.
 AssistedTreeFelling.HEAD_GROUND_GAP = 0.02      -- m, head bottom to ground
-AssistedTreeFelling.HEAD_SCAN_HALF = 0.75       -- m, grid reaches this far each way from the head's centre (head ~1.3 x 1.5 m)
+AssistedTreeFelling.HEAD_SCAN_HALF = 0.75       -- m, grid reaches this far each way from the head's center (head ~1.3 x 1.5 m)
 AssistedTreeFelling.HEAD_SCAN_STEP = 0.25       -- m between rays
 AssistedTreeFelling.HEAD_SCAN_START = 0.2       -- m, rays start this far BELOW the ground (they only hit vehicles), so a head
                                                 -- pressed into the ground is still found (gap 0 or less)

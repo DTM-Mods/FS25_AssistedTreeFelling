@@ -14,7 +14,7 @@
 - Errors are no longer hidden: they show in the log.
 
 ## 1.2.6.0 - 2026-11-07 - TEST BUILD
-- Centre the crane (zero position) key changed from Left Ctrl + Left Alt + Q to Left Shift + Q.
+- Center the crane (zero position) key changed from Left Ctrl + Left Alt + Q to Left Shift + Q.
 - Untested.
 
 ## 1.2.5.0 - 2026-11-07 - TEST BUILD
@@ -51,7 +51,7 @@
 - Untested.
 
 ## 1.1.0.4 - 2026-11-06 - TEST BUILD
-- 1.1.0.3 test run: both trees in front of the machine went green with the saw 0.23-0.24 m above the ground; the head then touched the ground and the tilt guard stopped it at about 6 degrees. Centring spot on.
+- 1.1.0.3 test run: both trees in front of the machine went green with the saw 0.23-0.24 m above the ground; the head then touched the ground and the tilt guard stopped it at about 6 degrees. Centering spot on.
 - Test run now shows on-screen messages in the game (start, each tree's result, tilt stop, and "FINISHED, you can move the machine").
 - Second 1.1.0.3 run: a 7.5 m tree was out of reach of the main arm (it sat at its end stop pushing for 10 s; the telescope never moved), the head swayed so the stuck rule didn't fire, then dropped and the machine went to 20 degrees.
 - Telescope now pushes out when the main arm is at its end stop and the head is still short of the tree.
@@ -76,17 +76,17 @@
 - The test log now also shows what the aim tells each joint to do, and where each joint is.
 - Test runs in 1.1.0.1 (4 trees): a tree at 19 degrees made the head sway side to side and the machine rock until it tilted 20 degrees (test stopped it). Cause: the swing aimed with the hanging head, so it chased the sway. The swing now aims with the crane tip above the head's joint (like the game does).
 - Green-ring stop now also waits until the head is down at the cut height (one test stopped green with the saw 0.79 m up).
-- Centring only counts as done when every joint is really there (one test ended with the swing 10.7 degrees off).
-- Centre crane key changed to **Left Ctrl + Left Alt + Q** (Left Ctrl + Q didn't work; it's the game's Detach key).
+- Centering only counts as done when every joint is really there (one test ended with the swing 10.7 degrees off).
+- Center crane key changed to **Left Ctrl + Left Alt + Q** (Left Ctrl + Q didn't work; it's the game's Detach key).
 - Untested.
 
 ## 1.1.0.1 - 2026-11-06 - TEST BUILD (in-game test run)
-- Everything in 1.1.0.0, plus a test run: **Left Ctrl + Left Shift + Q** in the Rottne (single player / host). It aims at up to 8 reachable trees in turn (never cuts), writes where the saw ends up to log.txt (lines start with [ATF-TEST]), centres the crane after each one, and stops if the machine tilts more than 20 degrees. Press again to stop.
+- Everything in 1.1.0.0, plus a test run: **Left Ctrl + Left Shift + Q** in the Rottne (single player / host). It aims at up to 8 reachable trees in turn (never cuts), writes where the saw ends up to log.txt (lines start with [ATF-TEST]), centers the crane after each one, and stops if the machine tilts more than 20 degrees. Press again to stop.
 - The test run (scripts/ATFTest.lua, the ATF_TEST key) comes out again before a normal release.
 - Ctrl+Q on the Rottne H21D 706 now goes to your own position (taken from your save): swing 0, lift 11.8 deg, main arm -50 deg, telescope fully in, head turn 0. The other Rottne versions still go to their start position.
 
-## 1.1.0.0 - 2026-11-06 - Centre the crane (Left Ctrl + Q)
-- New: press **Left Ctrl + Q** once to centre the crane. It first pulls the telescope in and puts the arms and head back to their start position (as when unfolded), then swings the crane and cab back to straight ahead. Full speed (auto-aim stays at half speed).
+## 1.1.0.0 - 2026-11-06 - Center the crane (Left Ctrl + Q)
+- New: press **Left Ctrl + Q** once to center the crane. It first pulls the telescope in and puts the arms and head back to their start position (as when unfolded), then swings the crane and cab back to straight ahead. Full speed (auto-aim stays at half speed).
 - Stops by itself when it's back (or after 30 seconds). Pressing Q to aim cancels it.
 - Left Ctrl + Q is also the game's Detach key; nothing attaches to the Rottne, so it doesn't clash there.
 - Includes everything from 1.0.3.0 (crane stops on green ring or when stuck), which was never sent out.
@@ -100,8 +100,8 @@
 - Untested.
 
 ## 1.0.2.0 - 2026-11-06 - Head lands on the tree, not beside it
-- In 1.0.1.0 the crane sometimes stopped with the head about half a metre beside the trunk (yellow ring).
-- The swing now lines up the head itself with the tree, seen from above, using where the head really is. The game's own swing maths doesn't fit the Rottne's crane joint.
+- In 1.0.1.0 the crane sometimes stopped with the head about half a meter beside the trunk (yellow ring).
+- The swing now lines up the head itself with the tree, seen from above, using where the head really is. The game's own swing math doesn't fit the Rottne's crane joint.
 - Reach, height (15 cm) and half speed are unchanged.
 - Untested.
 

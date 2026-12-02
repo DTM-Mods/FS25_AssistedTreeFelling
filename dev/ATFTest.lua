@@ -2,7 +2,7 @@
 --
 -- Left Ctrl + Left Shift + Q in a Rottne with the mod active: finds the trees the auto-aim can reach from where
 -- the machine stands, aims at each one in turn through the game's own auto-aim code (with this mod's fixes,
--- exactly the Q path), logs where the saw ends up, centres the crane (Ctrl+Q code) and logs that too.
+-- exactly the Q path), logs where the saw ends up, centers the crane (Ctrl+Q code) and logs that too.
 -- Never cuts. Press the keys again to stop. All lines in log.txt start with "[ATF-TEST]".
 -- Single player / host only (runs on the server side).
 
@@ -72,8 +72,8 @@ local function measureSaw(vehicle, treeId, tx, tz)
     -- direction crane pivot -> tree (seen from above)
     local rx, rz = MathUtil.vector2Normalize(tx - px, tz - pz)
     local dx, dz = sx - tx, sz - tz
-    local along = dx * rx + dz * rz          -- + = saw beyond the trunk centre (further from the machine)
-    local side = dx * rz - dz * rx           -- + / - = saw to one side of the trunk centre
+    local along = dx * rx + dz * rz          -- + = saw beyond the trunk center (further from the machine)
+    local side = dx * rz - dz * rx           -- + / - = saw to one side of the trunk center
     local flat = MathUtil.vector2Length(dx, dz)
 
     local bx, by, bz = getWorldTranslation(treeId)
@@ -175,10 +175,10 @@ function ATFTest.start(vehicle)
     log("joints now: %s", jointReport(vehicle))
     local c = vehicle.atfCentre
     if c ~= nil then
-        log("Ctrl+Alt+Q centre position (from the mod): swing %s, lift %s, reach %s, telescope %s, head %s",
+        log("Ctrl+Alt+Q center position (from the mod): swing %s, lift %s, reach %s, telescope %s, head %s",
             tostring(c.swing), tostring(c.lift), tostring(c.reach), tostring(c.telescope), tostring(c.head))
     else
-        log("Ctrl+Alt+Q centre position: the start values from the vehicle XML")
+        log("Ctrl+Alt+Q center position: the start values from the vehicle XML")
     end
     log("harvester turned on: %s, motor on: %s", tostring(vehicle:getIsTurnedOn()), tostring(vehicle.getIsMotorStarted ~= nil and vehicle:getIsMotorStarted()))
 
@@ -381,7 +381,7 @@ function ATFTest.update(vehicle, dt)
             local result = string.format("tree %d (angle %+.0f deg, %.2f m, diam %.0f cm): %s in %.1f s | saw along %+.2f side %+.2f flat %.2f m | %.2f m above ground, stump %.2f m | max tilt %.1f deg",
                 test.index, tree.angle, tree.distance, (radius or 0) * 200, outcome, elapsed / 1000, along, side, flat, aboveGround, stump, test.maxTilt)
             log("RESULT %s", result)
-            notify(cuttable and "ok" or "critical", "tree %d/%d: %s, saw %.2f m above ground. Centring crane...",
+            notify(cuttable and "ok" or "critical", "tree %d/%d: %s, saw %.2f m above ground. Centering crane...",
                 test.index, #test.trees, cuttable and "GREEN" or outcome, aboveGround)
             table.insert(test.results, result)
 
@@ -393,10 +393,10 @@ function ATFTest.update(vehicle, dt)
     elseif test.phase == "centre" then
         local elapsed = g_time - test.phaseStart
         if not vehicle.atfReturnActive or elapsed > ATFTest.CENTRE_TIMEOUT then
-            local result = string.format("tree %d centre: %s in %.1f s | %s", test.index,
+            local result = string.format("tree %d center: %s in %.1f s | %s", test.index,
                 vehicle.atfReturnActive and "TIMEOUT" or "done", elapsed / 1000, jointReport(vehicle))
             vehicle.atfReturnActive = false
-            log("CENTRE %s", result)
+            log("CENTER %s", result)
             table.insert(test.results, result)
             ATFTest.nextTree(vehicle, test)
         end
