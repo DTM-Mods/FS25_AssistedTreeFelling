@@ -36,7 +36,7 @@ Distances "seen from above" ignore the height.
 - **AIM-023** Stuck: in the pull-back, swing and reach steps (MOVE_BACK, ALIGN_X, ALIGN_Z), when the head (the
   height reference node, or else the reach reference node) has moved no more than 2 cm from where it was for more
   than 1,500 ms, the aim stops with the reason "stuck". A move of more than 2 cm restarts the clock from the new
-  place; any other step forgets the record.
+  place; any other step forgets the record. Without either reference node the head is never stuck.
 - **AIM-024** The rules are checked in the order tilt, ground contact, cut height, stuck, before the game's step;
   the first that applies ends the aim step.
 
@@ -48,7 +48,8 @@ Distances "seen from above" ignore the height.
 - **AIM-032** Pull-back: in the pull-back step (MOVE_BACK), once the reach joint is driven into its end stop, its
   move is set to 0, the stuck record is forgotten and the aim goes on to the game's next step.
 - **AIM-033** A joint is driven into its end stop when it moves toward a limit and is within half a degree (a
-  turning joint) or 1 cm (a sliding joint) of it; a joint without a move, or moving away from its limit, is not.
+  turning joint) or 1 cm (a sliding joint) of it; a joint without a move, moving away from its limit, or without
+  that limit set, is not.
 
 ## Approach (reach step)
 - **AIM-040** The approach rules (AIM-041 to AIM-043) run in the reach step (ALIGN_Z) when there is a height joint
@@ -75,6 +76,8 @@ Distances "seen from above" ignore the height.
   the world; an axis that lies within about 6 degrees of flat (up part under 0.1) gives no swing.
 - **AIM-053** When the swing needs no move and the angle is under the swing threshold during the swing step
   (ALIGN_X), the aim goes on to the game's next step.
+- **AIM-054** Without a swing joint (the swing's moving tool not found) the mod doesn't swing; the rest of the aim
+  step (the game's step, the approach rules and half speed) runs as usual.
 
 ## Speed
 - **AIM-060** At the end of each aim step every joint move (swing, height, reach, every alignment node) is capped to

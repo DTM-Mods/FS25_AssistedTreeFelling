@@ -67,6 +67,27 @@ def left_shift_q_is_a_press_key_always_shown():
 
 
 @test
+def a_key_without_an_action_event_id():
+    # the game adds neither key (no id): nothing is set for them, and nothing fails
+    game = new_game()
+    game.run("v = rottne(); asked = {}; "
+             "function v:addPoweredActionEvent(tbl, action) asked[#asked + 1] = action; return false, nil end; "
+             "function v:addActionEvent(tbl, action) asked[#asked + 1] = action; return false, nil end; "
+             "g_inputBinding.activeCalls = {}; AutomaticArmControlHarvester.onRegisterActionEvents(v, true, true)")
+    check(game.table("asked") == ["ATF_AUTO_FELL", "ATF_RETURN"], "KEY-005 both keys are still asked for")
+    check(game.ev("next(g_inputBinding.priority)") is None and game.ev("#g_inputBinding.activeCalls") == 0,
+          "KEY-005 no text priority and no show/hide for a key without an id")
+    # only Q has no id: Left Shift + Q is still added with its priority
+    game = new_game()
+    game.run("v = rottne(); function v:addPoweredActionEvent(tbl, action) return false, nil end; "
+             "g_inputBinding.activeCalls = {}; AutomaticArmControlHarvester.onRegisterActionEvents(v, true, true)")
+    check(game.ev("v.registered.ATF_RETURN ~= nil") and game.ev("g_inputBinding.priority.id_ATF_RETURN") == "NORMAL",
+          "KEY-005 the other key is still added, with its priority")
+    check(game.ev("#g_inputBinding.activeCalls") == 0 and game.ev("g_inputBinding.priority[1]") is None,
+          "KEY-005 nothing is set for Q")
+
+
+@test
 def q_shows_with_the_game_key():
     game = new_game()
     game.run("v = rottne(); AutomaticArmControlHarvester.onRegisterActionEvents(v, true, true); trace = {}; "

@@ -273,7 +273,7 @@ def the_game_step_without_the_swing():
     check(game.ev("#calls.align") == 1 and (got.tx, got.ty, got.tz, got.direction) == (1, 2, 3, -1),
           "AIM-030 the game's step runs once with the same tree and direction")
     check(game.ev("calls.align[1].swing") is None, "AIM-030 without the swing joint")
-    check(game.ev("S.xAlignment.movingTool == T.swing"), "AIM-030 the swing joint is put back afterwards")
+    check(game.ev("S.xAlignment.movingTool == T.swing"), "AIM-030 the swing joint is put back afterward")
 
 
 @test
@@ -495,7 +495,7 @@ def swing_lines_up_the_crane_tip():
     check(near(game.ev("T.swing.externalMove"), 0.5), "AIM-051 AIM-060 the move from the game's function, capped")
     game = swing_game("pos[XR] = {0, 3, -5}; aim()")
     got = game.table("swingCalcs()")
-    check(near(got[0], 0.1 - math.pi / 2, 1e-9), f"AIM-051 the other way round: {got}")
+    check(near(got[0], 0.1 - math.pi / 2, 1e-9), f"AIM-051 the other way around: {got}")
     game = swing_game("pos[T.swing.node] = {1, 0, 1}; pos[XR] = {1, 3, 6}; TX, TZ = 6, 1; aim()")
     check(near(game.table("swingCalcs()")[0], 0.1 + math.pi / 2, 1e-9), "AIM-051 seen from the swing joint")
     game = swing_game("S.xAlignment.referenceNode = nil; pos[YR] = {0, 3, -5}; aim()")
@@ -541,6 +541,19 @@ def swing_done_goes_to_the_next_step():
           "AIM-053 while the swing still moves, the step stays")
     game = swing_game(small + "S.state = 3; S.lastRadius = 0; pos[YR] = {0, 0.8, 5.7}; aim()")
     check(game.ev("S.state") == ST["ALIGN_Z"], "AIM-053 only in the swing step")
+
+
+@test
+def no_swing_without_a_swing_joint():
+    for state in ("ALIGN_X", "ALIGN_Z"):
+        game = swing_game(f"S.xAlignment.movingTool = nil; S.state = {ST[state]}; "
+                          "gameStep = function(self, spec) T.lift.externalMove = 0.9; T.reach.externalMove = -0.8 end; aim()")
+        check(game.table("swingCalcs()") == [] and game.ev("T.swing.externalMove") == 0,
+              f"AIM-054 {state}: without a swing joint the mod doesn't swing")
+        check(game.ev("#calls.align") == 1 and game.ev("S.xAlignment.movingTool") is None,
+              f"AIM-054 {state}: the game's step still runs, and the swing joint stays missing")
+        check(game.ev("T.lift.externalMove") == 0.5 and game.ev("T.reach.externalMove") == -0.5,
+              f"AIM-054 {state}: the other moves are still capped to half speed")
 
 
 # ---------------------------------------------------------------------------------------------------------------

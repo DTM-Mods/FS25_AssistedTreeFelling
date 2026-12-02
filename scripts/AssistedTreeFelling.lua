@@ -549,7 +549,7 @@ AutomaticArmControlHarvester.doTreeArmAlignment = function(self, tx, ty, tz, dir
 
     -- Come in high, drop at the tree: the game lowers the head to cut height while still reaching, so the head hit the
     -- ground ~2 m short of the tree and the crane levered the machine over (test run 1.1.0.2, 20 deg). While the head is
-    -- further than APPROACH_DISTANCE from the trunk, hold it APPROACH_HEIGHT above the ground under the head instead.
+    -- farther than APPROACH_DISTANCE from the trunk, hold it APPROACH_HEIGHT above the ground under the head instead.
     if spec.state == AutomaticArmControlHarvester.STATE_ALIGN_Z and spec.yAlignment.movingTool ~= nil and spec.yAlignment.referenceNode ~= nil then
         local hx, hy, hz = getWorldTranslation(spec.yAlignment.referenceNode)
         local toTrunk = MathUtil.vector2Length(hx - tx, hz - tz) - (spec.lastRadius or 0)

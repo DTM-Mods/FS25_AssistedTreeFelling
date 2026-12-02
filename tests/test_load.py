@@ -45,7 +45,7 @@ def a_rottne_h21d_loads_the_settings_file():
     check(game.ev("XMLFile.opened[1].name") == "assistedTreeFellingConfig"
           and game.ev("XMLFile.opened[1].schema") == "vehicleSchema",
           "LOAD-010 the settings file is opened with the vehicle XML schema")
-    check(game.ev("v.xmlFile.own") is True, "LOAD-010 afterwards the vehicle's own XML is back in place")
+    check(game.ev("v.xmlFile.own") is True, "LOAD-010 afterward the vehicle's own XML is back in place")
     check(game.ev("XMLFile.opened[1].deleted") is True, "LOAD-010 the settings file is closed")
     check(game.ev("v.assistedTreeFellingActive") is True, "LOAD-020 the mod is on for the vehicle")
     check(game.logged(f"INFO [AssistedTreeFelling] Auto-aim switched on for '{PACK}h21D_706.xml'"),

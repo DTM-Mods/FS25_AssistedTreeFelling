@@ -14,6 +14,8 @@ Rottne where the mod is on (load.md). Q shows only while the game shows O.
 - **KEY-004** Q is shown exactly when the game shows its own aim key: whenever the game updates its auto-aim action
   events with a state, it does so first, then Q is set active to the same state. Without action events, or without
   Q among them, nothing more happens and nothing fails.
+- **KEY-005** When the game gives no action event id for a key (it wasn't added), the mod sets neither its text
+  priority nor whether it shows, and the other key is still added.
 
 ## Q
 - **KEY-010** Q passes its input value to the game's own aim input (setTreeArmAlignmentInput), exactly like O.
