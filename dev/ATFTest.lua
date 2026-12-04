@@ -2,7 +2,7 @@
 --
 -- Left Ctrl + Left Shift + Q in a Rottne with the mod active: finds the trees the auto-aim can reach from where
 -- the machine stands, aims at each one in turn through the game's own auto-aim code (with this mod's fixes,
--- exactly the Q path), logs where the saw ends up, centers the crane (Ctrl+Q code) and logs that too.
+-- exactly the Q path), logs where the saw ends up, centers the crane (Left Shift+Q code) and logs that too.
 -- Never cuts. Press the keys again to stop. All lines in log.txt start with "[ATF-TEST]".
 -- Single player / host only (runs on the server side).
 
@@ -10,7 +10,7 @@ ATFTest = {}
 ATFTest.MAX_TREES = 8
 ATFTest.SCAN_TIME = 1000         -- ms to collect overlap results
 ATFTest.AIM_TIMEOUT = 25000      -- ms per tree
-ATFTest.CENTRE_TIMEOUT = 35000   -- ms
+ATFTest.CENTER_TIMEOUT = 35000   -- ms
 ATFTest.SAMPLE_TIME = 250        -- ms between progress lines
 ATFTest.TILT_ABORT = 20          -- degrees: stop everything if the machine tilts more than this
 
@@ -175,10 +175,10 @@ function ATFTest.start(vehicle)
     log("joints now: %s", jointReport(vehicle))
     local c = vehicle.atfCentre
     if c ~= nil then
-        log("Ctrl+Alt+Q center position (from the mod): swing %s, lift %s, reach %s, telescope %s, head %s",
+        log("Left Shift+Q center position (from the mod): swing %s, lift %s, reach %s, telescope %s, head %s",
             tostring(c.swing), tostring(c.lift), tostring(c.reach), tostring(c.telescope), tostring(c.head))
     else
-        log("Ctrl+Alt+Q center position: the start values from the vehicle XML")
+        log("Left Shift+Q center position: the start values from the vehicle XML")
     end
     log("harvester turned on: %s, motor on: %s", tostring(vehicle:getIsTurnedOn()), tostring(vehicle.getIsMotorStarted ~= nil and vehicle:getIsMotorStarted()))
 
@@ -386,13 +386,13 @@ function ATFTest.update(vehicle, dt)
             table.insert(test.results, result)
 
             AssistedTreeFelling.startReturn(vehicle)
-            test.phase = "centre"
+            test.phase = "center"
             test.phaseStart = g_time
         end
 
-    elseif test.phase == "centre" then
+    elseif test.phase == "center" then
         local elapsed = g_time - test.phaseStart
-        if not vehicle.atfReturnActive or elapsed > ATFTest.CENTRE_TIMEOUT then
+        if not vehicle.atfReturnActive or elapsed > ATFTest.CENTER_TIMEOUT then
             local result = string.format("tree %d center: %s in %.1f s | %s", test.index,
                 vehicle.atfReturnActive and "TIMEOUT" or "done", elapsed / 1000, jointReport(vehicle))
             vehicle.atfReturnActive = false

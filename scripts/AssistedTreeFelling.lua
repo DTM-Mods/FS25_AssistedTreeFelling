@@ -2,8 +2,8 @@
 --
 -- Switches on the game's own crane auto-aim (AutomaticArmControlHarvester) on the Rottne H21D,
 -- using the base-game John Deere 1270G settings (configs/*.xml; the 7000C files use the Logmax head's joint names).
--- Adds a hold key (Q) that does exactly what the game's own auto-aim key (O) does: the crane
--- reaches out to the marked tree. The player cuts it with the normal cut key.
+-- Adds a hold key (Q) that aims like the game's own auto-aim key (O), then fells: once the head is down at the
+-- marked tree the server cuts it, keeps it in the head and lifts it (fell.md). Left Shift+Q centers the crane.
 
 AssistedTreeFelling = {}
 AssistedTreeFelling.MOD_DIR = g_currentModDirectory
@@ -824,9 +824,8 @@ function AssistedTreeFelling.updateFell(self)
         local terrainY = getTerrainHeightAtWorldPos(g_terrainNode, x, y, z)
         local offset = (terrainY + AssistedTreeFelling.LIFT_HEIGHT) - y
         if offset > 0.03 and g_time - self.atfFellTime < AssistedTreeFelling.LIFT_TIMEOUT then
-            -- same formula and sign as the game's yAlignment (speedScale -0.5 on the 706: negative move = head up), half speed
-            -- full speed (user: lift faster after the cut), easing off over the last ~0.5 m so it doesn't overshoot
-            -- speed: full until LIFT_SLOWDOWN m below the target, then proportional down to LIFT_MIN_SPEED.
+            -- speed (FELL-032): full, not half like the aim (user: lift faster after the cut), until LIFT_SLOWDOWN m
+            -- below the target, then proportional down to LIFT_MIN_SPEED so it doesn't overshoot.
             -- direction: same sign as the game's yAlignment (speedScale -0.5 on the 706: negative move = head up)
             local speed = math.max(AssistedTreeFelling.LIFT_MIN_SPEED, math.min(AssistedTreeFelling.LIFT_SPEED, offset / AssistedTreeFelling.LIFT_SLOWDOWN))
             liftTool.externalMove = speed * math.sign(spec.yAlignment.speedScale)

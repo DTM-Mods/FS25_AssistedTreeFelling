@@ -1,5 +1,9 @@
 # FS25 Assisted Tree Felling - patch notes
 
+## 1.2.6.5
+
+- Corrected the notes inside the script and the auto-aim settings files: the 7000C settings name the base-game John Deere 1270G as their source (not the Rottne Pack's commented-out block, which has a different cut height), and the lift after the cut is described as full speed. Nothing changes in the game.
+
 ## 1.2.6.4
 
 - Fixed: on a dedicated server (or as a player who isn't the host), the player operating the harvester now sees the message "head didn't get down to the tree, not cutting". Before, it only showed on the server or host. The message is translated now (English and German).

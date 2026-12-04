@@ -10,6 +10,10 @@ Logmax head's joint names.
 - **CFG-002** Each file has one `vehicle.automaticArmControlHarvester` block with requiresEasyArmControl false,
   foldMinLimit 0 and foldMaxLimit 0.
 - **CFG-003** A 6W file has the same block as its version without 6W, attribute for attribute.
+- **CFG-004** Each file's comment names its Rottne vehicle file and gives the source of its values as this page
+  does: the base-game John Deere 1270G (`harvester1270G.xml`); a 7000C file also says its joint names are the Logmax
+  head's. None of them says its values were taken from the Rottne Pack's commented-out block (that block differs:
+  cutHeight 0.5).
 
 ## Values (all four files)
 - **CFG-010** Tree detection: node `treeAutoDetectionNode`, trees from 4.5 m (minRadius) to 8 m (maxRadius) from it,

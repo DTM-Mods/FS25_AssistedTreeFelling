@@ -48,6 +48,21 @@ def six_wheel_files_equal_their_base_version():
 
 
 @test
+def file_comments_name_the_source():
+    for key, rel in FILES.items():
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        comment = text[text.index("<!--"):text.index("-->")]
+        stem = rel.split("/")[1]
+        check(f"{stem} in FS25_Rottne_Pack" in comment, f"CFG-004 {rel}: the comment names {stem}")
+        check("John Deere 1270G" in comment and "harvester1270G.xml" in comment,
+              f"CFG-004 {rel}: the comment gives the John Deere 1270G as the source of the values")
+        check("Taken from the block" not in comment, f"CFG-004 {rel}: the comment doesn't say the values come from "
+              "the Rottne Pack's commented-out block")
+        if rel in V7000:
+            check("Logmax" in comment, f"CFG-004 {rel}: the comment says the joint names are the Logmax head's")
+
+
+@test
 def values_in_all_four_files():
     for rel in FILES.values():
         b = block(rel)

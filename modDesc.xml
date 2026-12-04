@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>PropaineX</author>
-    <version>1.2.6.4</version>
+    <version>1.2.6.5</version>
     <title>
         <en>Assisted Tree Felling</en>
     </title>
@@ -18,9 +18,8 @@ O (the game's own auto-aim key) aims only, so you can cut yourself.
 Left Shift + Q: center the crane. Folds the telescope, arms and head back to their start position, then swings crane and cab back to straight ahead.
 Uses the game's own auto-aim, with the base-game John Deere 1270G settings.
 
-Changelog 1.2.6.4:
-- Fixed: on a dedicated server, the player operating the harvester now sees the message when the head didn't get down to the tree, in their own language (English or German).
-- Fixed: a crane joint the settings name but the machine doesn't have no longer causes an error on every aim step.]]></en>
+Changelog 1.2.6.5:
+- Corrected the notes inside the script and the auto-aim settings files (where the settings come from, how fast the crane lifts). Nothing changes in the game.]]></en>
         <de><![CDATA[Beschreibung: Kran-Zielautomatik für den Harvester Rottne H21D: eine Taste halten, und der Kran schwenkt zum Baum, sägt ihn und hebt ihn an, bereit zum Zurücksetzen.
 Tastenkombinationen: Q (halten): Kran auf den Baum ausrichten und ihn fällen. Linke Umschalttaste+Q: Kran zentrieren. O (die eigene Zielautomatik-Taste des Spiels) zielt nur. Controller: für Q und Linke Umschalttaste+Q standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen.
 GitHub: https://github.com/DTM-Mods/FS25_AssistedTreeFelling
@@ -33,9 +32,8 @@ O (die eigene Zielautomatik-Taste des Spiels) zielt nur, sodass du selbst sägen
 Linke Umschalttaste + Q: Kran zentrieren. Fährt Teleskop, Arme und Kopf in ihre Ausgangsstellung zurück und schwenkt dann Kran und Kabine wieder geradeaus.
 Nutzt die eigene Zielautomatik des Spiels mit den Einstellungen des John Deere 1270G aus dem Grundspiel.
 
-Changelog 1.2.6.4:
-- Behoben: Auf einem dedizierten Server sieht der Spieler am Harvester jetzt die Meldung, wenn der Kopf nicht bis zum Baum hinunterkam, in seiner Sprache (Englisch oder Deutsch).
-- Behoben: Ein Krangelenk, das die Einstellungen nennen, das die Maschine aber nicht hat, verursacht nicht mehr bei jedem Zielschritt einen Fehler.]]></de>
+Changelog 1.2.6.5:
+- Hinweise im Skript und in den Einstellungsdateien der Zielautomatik berichtigt (woher die Einstellungen stammen, wie schnell der Kran anhebt). Im Spiel ändert sich nichts.]]></de>
     </description>
     <iconFilename>icon_AssistedTreeFelling.dds</iconFilename>
     <multiplayer supported="true" />

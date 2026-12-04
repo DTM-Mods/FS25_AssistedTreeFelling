@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- Auto-aim settings for the Rottne H21D (h21D_7000C.xml in FS25_Rottne_Pack).
-     Taken from the block the Rottne Pack author left commented out in that file. -->
+     The base-game John Deere 1270G values (data/vehicles/johnDeere/harvester1270G/harvester1270G.xml) with the
+     Logmax head's joint names, which come from the block the Rottne Pack author left commented out in that file
+     (that block has cutHeight 0.5; the John Deere and these settings have 0). -->
 <vehicle>
     <automaticArmControlHarvester requiresEasyArmControl="false" foldMinLimit="0" foldMaxLimit="0">
         <treeDetectionNode node="treeAutoDetectionNode" minRadius="4.5" maxRadius="8" maxAngle="75" cutHeight="0"/>
