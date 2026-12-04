@@ -1,5 +1,10 @@
 # FS25 Assisted Tree Felling - patch notes
 
+## 1.2.6.4
+
+- Fixed: on a dedicated server (or as a player who isn't the host), the player operating the harvester now sees the message "head didn't get down to the tree, not cutting". Before, it only showed on the server or host. The message is translated now (English and German).
+- Fixed: a crane joint named in the aim settings that the machine doesn't have no longer causes an error on every aim step (the shipped settings are not affected).
+
 ## 1.2.6.3
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

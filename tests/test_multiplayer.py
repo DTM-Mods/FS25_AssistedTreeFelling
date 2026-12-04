@@ -1,6 +1,6 @@
 """Multiplayer (docs/specs/multiplayer.md, MP): the two events a client sends to the server."""
 import harness
-from harness import check, new_game, test
+from harness import check, mod_texts, new_game, test
 
 STREAM = 7
 
@@ -96,3 +96,23 @@ def fell_event_on_the_wire_and_on_the_server():
     client.run("ghost = {netId = 99}")
     transfer(client, "ATFFellEvent.new(ghost, true)", s2)
     check(s2.ev("e.vehicle") is None and s2.ev("v.atfFellHeld") is None, "MP-012 a vehicle that doesn't exist: nothing")
+
+
+@test
+def message_event_on_the_wire_and_on_the_player_s_game():
+    server = new_game()
+    client = new_game()
+    written = transfer(server, "ATFMessageEvent.new('atf_message_notDown')", client, from_server=True)
+    check(written == [("string", "atf_message_notDown")], f"MP-020 the l10n key and nothing else: {written}")
+    check(client.ev("#notifications") == 1 and client.ev("notifications[1].kind") == "CRITICAL"
+          and client.ev("notifications[1].text") == mod_texts("en")["atf_message_notDown"],
+          "MP-021 the player's game shows the key's text")
+    german = new_game(language="de")
+    transfer(server, "ATFMessageEvent.new('atf_message_notDown')", german, from_server=True)
+    check(german.ev("notifications[1].text") == mod_texts("de")["atf_message_notDown"],
+          "MP-021 in the player's own language (German)")
+    s2 = new_game()
+    transfer(server, "ATFMessageEvent.new('atf_message_notDown')", s2, from_server=False)
+    check(s2.ev("#notifications") == 0, "MP-022 from a client (on the server) it shows nothing")
+    transfer(server, "ATFMessageEvent.new('input_ATF_RETURN')", s2, from_server=True)
+    check(s2.ev("#notifications") == 0, "MP-022 a key that is not one of the mod's own atf_ texts shows nothing")

@@ -132,6 +132,21 @@ def hooks_replace_the_game_functions_and_call_them():
 @test
 def network_events_registered():
     g = new_game()
-    check(g.table("eventClasses") == ["ATFFellEvent", "ATFReturnEvent"], "PKG-031 the two events are registered")
-    check(g.ev("ATFFellEvent.eventName") == "ATFFellEvent" and g.ev("ATFReturnEvent.eventName") == "ATFReturnEvent",
-          "PKG-031 under their own names")
+    check(g.table("eventClasses") == ["ATFFellEvent", "ATFReturnEvent", "ATFMessageEvent"],
+          "PKG-032 the three events are registered")
+    check(g.ev("ATFFellEvent.eventName") == "ATFFellEvent" and g.ev("ATFReturnEvent.eventName") == "ATFReturnEvent"
+          and g.ev("ATFMessageEvent.eventName") == "ATFMessageEvent", "PKG-032 under their own names")
+
+
+@test
+def message_texts_in_l10n():
+    texts = {t.get("name"): t for t in MODDESC.find("l10n")}
+    src = (ROOT / SCRIPT).read_text(encoding="utf-8")
+    used = set(re.findall(r'"(atf_[a-z]\w*)"', src))
+    check(used == {"atf_message_notDown"}, f"PKG-012 the script's message keys: {used}")
+    for key in used:
+        t = texts.get(key)
+        check(t is not None and (t.findtext("en") or "").strip() and (t.findtext("de") or "").strip(),
+              f"PKG-012 {key} is in modDesc's l10n in English and German")
+    check("Assisted felling" not in src and "didn't get down" not in src,
+          "PKG-012 no message text is hard-coded in the script")

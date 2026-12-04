@@ -18,8 +18,8 @@ out. It goes through the phases aim, cut, lift and done; letting go of Q ends it
   game cuts with length 0 (the tree stays in the head), the phase becomes cut and the log gives the gap.
 - **FELL-011** When the aim has finished for any other reason than "ground" or "height" (stuck, no progress, out of
   reach, tilt, none), the phase becomes done without a cut, the log says why, and the player gets the on-screen
-  message "Assisted felling: head didn't get down to the tree, not cutting. Let go of Q and try again, or cut with
-  X." (FELL-050).
+  message `atf_message_notDown` (FELL-051), in English "Assisted felling: head didn't get down to the tree, not
+  cutting. Let go of Q and try again, or cut with X." (German in modDesc, PKG-012).
 - **FELL-012** When the aim has finished with "ground" or "height", the tree is cut (length 0, phase cut) under the
   same conditions as FELL-010 except the head gap: no tree held, cut timer idle, turned on, aimed tree cuttable.
 - **FELL-013** Otherwise the aim phase goes on.
@@ -49,8 +49,15 @@ out. It goes through the phases aim, cut, lift and done; letting go of Q ends it
   gap.
 
 ## Message
-- **FELL-050** The on-screen message is a critical in-game notification, shown on the machine that runs the felling
-  (the server: single player or host), and only when the mission can show notifications.
+- ~~**FELL-050**~~ Retired in 1.2.6.4, replaced by FELL-051 and FELL-052 (the message only showed on the server
+  or host, so a player on a dedicated server never saw it).
+- **FELL-051** A message goes to the player operating the vehicle: on the server, when the vehicle's owner
+  connection is a player on another machine (not the local one), it is sent to that connection as an
+  `ATFMessageEvent` (MP-020) and nothing shows on the server; otherwise (single player, the host's own vehicle, no
+  owner connection, no `getOwnerConnection`) it shows on this machine, as the text of its key in this game's
+  language.
+- **FELL-052** Showing a message is a critical in-game notification, and only when the mission can show
+  notifications.
 
 ## In the game
 - **FELL-060** The cut keeps the tree in the head, and the lifted tree hangs clear of the ground so the machine can

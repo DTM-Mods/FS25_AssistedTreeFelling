@@ -487,6 +487,16 @@ def swing_in_which_steps():
 
 
 @test
+def a_prerequisite_without_moving_tool():
+    game = swing_game("table.insert(S.alignmentNodes, {isPrerequisite = true}); aim()")
+    check(len(game.table("swingCalcs()")) == 1,
+          "AIM-055 a prerequisite node whose moving tool wasn't found doesn't hold the swing, and no error")
+    game = swing_game("table.insert(S.alignmentNodes, 1, {isPrerequisite = true}); "
+                      "gameStep = function(self, spec) T.head.externalMove = 0.2 end; aim()")
+    check(game.table("swingCalcs()") == [], "AIM-055 the other prerequisites still hold the swing")
+
+
+@test
 def swing_lines_up_the_crane_tip():
     game = swing_game("aim()")
     got = game.table("swingCalcs()")

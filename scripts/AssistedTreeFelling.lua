@@ -275,6 +275,38 @@ function ATFReturnEvent:run(connection)
 end
 
 
+-- server -> the player operating the vehicle: show a message (an l10n key of this mod) in their own language
+ATFMessageEvent = {}
+local ATFMessageEvent_mt = Class(ATFMessageEvent, Event)
+InitEventClass(ATFMessageEvent, "ATFMessageEvent")
+
+function ATFMessageEvent.emptyNew()
+    return Event.new(ATFMessageEvent_mt)
+end
+
+function ATFMessageEvent.new(key)
+    local self = ATFMessageEvent.emptyNew()
+    self.key = key
+    return self
+end
+
+function ATFMessageEvent:readStream(streamId, connection)
+    self.key = streamReadString(streamId)
+    self:run(connection)
+end
+
+function ATFMessageEvent:writeStream(streamId, connection)
+    streamWriteString(streamId, self.key)
+end
+
+function ATFMessageEvent:run(connection)
+    -- only from the server, and only the mod's own texts
+    if connection:getIsServer() and type(self.key) == "string" and self.key:sub(1, 4) == "atf_" then
+        AssistedTreeFelling.showNotification(g_i18n:getText(self.key))
+    end
+end
+
+
 -- Our key is shown only while there is a tree to aim at, same as the game's key
 local originalUpdateActionEvents = AutomaticArmControlHarvester.updateActionEvents
 AutomaticArmControlHarvester.updateActionEvents = function(self, state)
@@ -594,7 +626,8 @@ AutomaticArmControlHarvester.doTreeArmAlignment = function(self, tx, ty, tz, dir
         local prerequisitesDone = true
         for i = 1, #spec.alignmentNodes do
             local node = spec.alignmentNodes[i]
-            if node.isPrerequisite and node.movingTool.externalMove ~= 0 then
+            -- a node whose moving tool didn't resolve can't move: it doesn't hold the swing
+            if node.isPrerequisite and node.movingTool ~= nil and node.movingTool.externalMove ~= 0 then
                 prerequisitesDone = false
             end
         end
@@ -688,10 +721,24 @@ AssistedTreeFelling.LIFT_SPEED = 1.0           -- lift after the cut: full speed
 AssistedTreeFelling.LIFT_SLOWDOWN = 0.5        -- m below the target where the lift starts easing off
 AssistedTreeFelling.LIFT_MIN_SPEED = 0.15      -- slowest lift speed near the target
 
--- on-screen message (the game's corner popup). Shown on the machine that runs this code (host / single player).
-function AssistedTreeFelling.showMessage(self, text)
+-- on-screen message (the game's corner popup) on this machine
+function AssistedTreeFelling.showNotification(text)
     if g_currentMission ~= nil and g_currentMission.addIngameNotification ~= nil then
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL, text)
+    end
+end
+
+-- message (an l10n key) for the player operating the vehicle: on the server, a player on another machine (the
+-- vehicle's owner connection) gets it as an event and reads it in their own language; otherwise it shows here
+function AssistedTreeFelling.showMessage(self, key)
+    local connection = nil
+    if self ~= nil and self.isServer and self.getOwnerConnection ~= nil then
+        connection = self:getOwnerConnection()
+    end
+    if connection ~= nil and not connection:getIsLocal() then
+        connection:sendEvent(ATFMessageEvent.new(key))
+    else
+        AssistedTreeFelling.showNotification(g_i18n:getText(key))
     end
 end
 
@@ -739,7 +786,7 @@ function AssistedTreeFelling.updateFell(self)
             -- so don't cut (1.2.0.0 cut a tree ~1 m up after a stuck stop). Tell the player.
             self.atfFellPhase = "done"
             Logging.info("[AssistedTreeFelling] Not cutting: aim stopped before the head was down at the tree (%s)", tostring(spec.atfStopReason))
-            AssistedTreeFelling.showMessage(self, "Assisted felling: head didn't get down to the tree, not cutting. Let go of Q and try again, or cut with X.")
+            AssistedTreeFelling.showMessage(self, "atf_message_notDown")
             return
         end
         if spec.state == AutomaticArmControlHarvester.STATE_FINISHED and not woodSpec.hasAttachedSplitShape

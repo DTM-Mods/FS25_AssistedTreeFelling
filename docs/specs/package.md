@@ -17,6 +17,8 @@ the description and the patch notes state are tied to the code here, so the docs
   Shift + Q (`KEY_q`, `KEY_lshift KEY_q`) and no controller default.
 - **PKG-011** The English key names are "Auto-aim crane at tree (hold)" for `ATF_AUTO_FELL` and "Center crane" for
   `ATF_RETURN`.
+- **PKG-012** The text the player reads in a message is in modDesc's l10n, in English and German, and the script
+  only uses keys modDesc defines: `atf_message_notDown` (FELL-011).
 
 ## Numbers in the docs
 - **PKG-020** The English and German descriptions name the keys Q (hold), Left Shift+Q and O, and the lift height
@@ -32,4 +34,5 @@ the description and the patch notes state are tied to the code here, so the docs
 - **PKG-030** Loading the script replaces the game's `AutomaticArmControlHarvester.onLoad`, `onRegisterActionEvents`,
   `onUpdate`, `updateActionEvents` and `doTreeArmAlignment` with its own versions, each of which still calls the
   game's original.
-- **PKG-031** It registers two network events, `ATFFellEvent` and `ATFReturnEvent`.
+- ~~**PKG-031**~~ Retired in 1.2.6.4, replaced by PKG-032 (a third event).
+- **PKG-032** It registers three network events, `ATFFellEvent`, `ATFReturnEvent` and `ATFMessageEvent`.

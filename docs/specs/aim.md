@@ -68,6 +68,8 @@ Distances "seen from above" ignore the height.
 ## Swing
 - **AIM-050** The mod swings in every step except none, finished and pull-back, and only once every prerequisite
   alignment joint has stopped (move 0).
+- **AIM-055** A prerequisite alignment node whose moving tool wasn't found doesn't hold the swing back and raises no
+  error; the other prerequisites still do (AIM-050).
 - **AIM-051** The swing turns the crane so that the crane tip (the swing reference node, or else the height, or else
   the reach reference node) lines up with the tree as seen from above from the swing joint; the target is the
   joint's current rotation plus that angle, and the move comes from the game's moving-tool function. Without any

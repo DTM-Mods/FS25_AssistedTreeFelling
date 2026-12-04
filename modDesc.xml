@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>PropaineX</author>
-    <version>1.2.6.3</version>
+    <version>1.2.6.4</version>
     <title>
         <en>Assisted Tree Felling</en>
     </title>
@@ -18,9 +18,9 @@ O (the game's own auto-aim key) aims only, so you can cut yourself.
 Left Shift + Q: center the crane. Folds the telescope, arms and head back to their start position, then swings crane and cab back to straight ahead.
 Uses the game's own auto-aim, with the base-game John Deere 1270G settings.
 
-Changelog 1.2.6.3:
-- Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).
-- Declares the Rottne Pack mod it needs, so the game tells you when it is missing.]]></en>
+Changelog 1.2.6.4:
+- Fixed: on a dedicated server, the player operating the harvester now sees the message when the head didn't get down to the tree, in their own language (English or German).
+- Fixed: a crane joint the settings name but the machine doesn't have no longer causes an error on every aim step.]]></en>
         <de><![CDATA[Beschreibung: Kran-Zielautomatik für den Harvester Rottne H21D: eine Taste halten, und der Kran schwenkt zum Baum, sägt ihn und hebt ihn an, bereit zum Zurücksetzen.
 Tastenkombinationen: Q (halten): Kran auf den Baum ausrichten und ihn fällen. Linke Umschalttaste+Q: Kran zentrieren. O (die eigene Zielautomatik-Taste des Spiels) zielt nur. Controller: für Q und Linke Umschalttaste+Q standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen.
 GitHub: https://github.com/DTM-Mods/FS25_AssistedTreeFelling
@@ -33,9 +33,9 @@ O (die eigene Zielautomatik-Taste des Spiels) zielt nur, sodass du selbst sägen
 Linke Umschalttaste + Q: Kran zentrieren. Fährt Teleskop, Arme und Kopf in ihre Ausgangsstellung zurück und schwenkt dann Kran und Kabine wieder geradeaus.
 Nutzt die eigene Zielautomatik des Spiels mit den Einstellungen des John Deere 1270G aus dem Grundspiel.
 
-Changelog 1.2.6.3:
-- Beschreibung im ModHub-Aufbau von GIANTS (Kategorie, Preis, Unterhalt bzw. Tasten oben).
-- Gibt das benötigte Rottne-Pack-Mod als Abhängigkeit an, damit das Spiel meldet, wenn es fehlt.]]></de>
+Changelog 1.2.6.4:
+- Behoben: Auf einem dedizierten Server sieht der Spieler am Harvester jetzt die Meldung, wenn der Kopf nicht bis zum Baum hinunterkam, in seiner Sprache (Englisch oder Deutsch).
+- Behoben: Ein Krangelenk, das die Einstellungen nennen, das die Maschine aber nicht hat, verursacht nicht mehr bei jedem Zielschritt einen Fehler.]]></de>
     </description>
     <iconFilename>icon_AssistedTreeFelling.dds</iconFilename>
     <multiplayer supported="true" />
@@ -65,5 +65,9 @@ Changelog 1.2.6.3:
     <l10n>
         <text name="input_ATF_AUTO_FELL"><en>Auto-aim crane at tree (hold)</en></text>
         <text name="input_ATF_RETURN"><en>Center crane</en></text>
+        <text name="atf_message_notDown">
+            <en>Assisted felling: head didn't get down to the tree, not cutting. Let go of Q and try again, or cut with X.</en>
+            <de>Assistiertes Fällen: Der Kopf kam nicht bis zum Baum hinunter, es wird nicht gesägt. Lass Q los und versuche es noch einmal, oder säge mit X.</de>
+        </text>
     </l10n>
 </modDesc>

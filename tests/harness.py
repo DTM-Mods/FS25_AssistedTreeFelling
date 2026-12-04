@@ -121,6 +121,7 @@ def _reader(kind):
 STREAM_FUNCS = {
     "streamWriteBool": _writer("bool", bool), "streamReadBool": _reader("bool"),
     "streamWriteNodeId": _writer("node", int), "streamReadNodeId": _reader("node"),
+    "streamWriteString": _writer("string", str), "streamReadString": _reader("string"),
 }
 
 
@@ -161,8 +162,9 @@ NetworkUtil = {
     writeNodeObject = function(streamId, object) streamWriteNodeId(streamId, object.netId) end,
     readNodeObject = function(streamId) return netObjects[streamReadNodeId(streamId)] end,
 }
-function newConnection(isServer)
+function newConnection(isServer, isLocal)
     return {sent = {}, getIsServer = function(self) return isServer end,
+        getIsLocal = function(self) return isLocal == true end,
         sendEvent = function(self, event) self.sent[#self.sent + 1] = event end}
 end
 serverConnection = newConnection(true)
@@ -178,6 +180,10 @@ function g_inputBinding:setActionEventActive(id, active)
     self.active[id] = active
     self.activeCalls[#self.activeCalls + 1] = {id = id, active = active}
 end
+
+-- texts: the mod's own from modDesc.xml (filled in by new_game, in its `language`), a missing one as the game shows it
+g_i18n = {texts = {}}
+function g_i18n:getText(key) return self.texts[key] or ("Missing '" .. tostring(key) .. "'") end
 
 -- notifications
 FSBaseMission = {INGAME_NOTIFICATION_CRITICAL = "CRITICAL"}
@@ -481,8 +487,15 @@ def load_script(lua, rel, root=ROOT):
     run(src, "@" + rel)
 
 
-def new_game(setup=None, files=None):
-    """A fresh game with the mod loaded. `setup` is Lua run after the stubs and before the mod's script."""
+def mod_texts(language="en"):
+    """The mod's texts from modDesc.xml in one language: name -> text."""
+    root = ET.parse(ROOT / "modDesc.xml").getroot()
+    return {t.get("name"): (t.findtext(language) or "").strip() for t in root.find("l10n")}
+
+
+def new_game(setup=None, files=None, language="en"):
+    """A fresh game with the mod loaded, its texts in `language`. `setup` is Lua run after the stubs and before
+    the mod's script."""
     files = files if files is not None else Files()
     STREAMS.clear()
     lua = lupa_lua.LuaRuntime(unpack_returned_tuples=True)
@@ -493,6 +506,9 @@ def new_game(setup=None, files=None):
     for name, fn in STREAM_FUNCS.items():
         g[name] = fn
     lua.execute(GAME)
+    texts = lua.eval("g_i18n.texts")
+    for key, value in mod_texts(language).items():
+        texts[key] = value
     g.g_currentModDirectory = MOD_DIR
     if setup:
         lua.execute(setup)

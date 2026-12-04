@@ -1,5 +1,5 @@
 """Felling with Q (docs/specs/fell.md, FELL): the cut, the lift, the head-to-ground scan and the message."""
-from harness import check, near, new_game, test
+from harness import check, mod_texts, near, new_game, test
 
 FINISHED = 4
 
@@ -122,7 +122,13 @@ def aim_stopped_elsewhere_doesnt_cut():
                           f"({reason if reason else 'nil'})"), f"FELL-011 the log says why: {game.logs()}")
         check(game.ev("#notifications") == 1 and game.ev("notifications[1].text") ==
               "Assisted felling: head didn't get down to the tree, not cutting. Let go of Q and try again, or cut with X.",
-              "FELL-011 the player gets the message")
+              "FELL-011 the player gets the message (the English text of atf_message_notDown)")
+    # a player on a dedicated server: the message goes to them, the server shows nothing
+    game = fell_game("remote = newConnection(false); v.getOwnerConnection = function() return remote end; "
+                     "S.state = 4; S.atfStopReason = 'stuck'; fell()")
+    check(game.ev("#notifications") == 0 and game.ev("#remote.sent") == 1
+          and game.ev("remote.sent[1].key") == "atf_message_notDown",
+          "FELL-011 FELL-051 the player operating the vehicle from another machine gets the message")
     game = fell_game("S.state = 4; S.atfStopReason = 'stuck'; headBottom(0.01); fell()")
     check(game.table("v.cuts") == [0], "FELL-010 FELL-011 a head on the ground still cuts after a stuck stop")
 
@@ -298,10 +304,38 @@ def no_gap_without_head():
 @test
 def on_screen_message():
     game = new_game()
-    game.run("AssistedTreeFelling.showMessage(nil, 'hello')")
+    game.run("AssistedTreeFelling.showNotification('hello')")
     check(game.ev("#notifications") == 1 and game.ev("notifications[1].kind") == "CRITICAL"
-          and game.ev("notifications[1].text") == "hello", "FELL-050 a critical in-game notification")
-    game.run("g_currentMission.addIngameNotification = nil; AssistedTreeFelling.showMessage(nil, 'x')")
-    check(game.ev("#notifications") == 1, "FELL-050 nothing when the mission can't show notifications")
-    game.run("g_currentMission = nil; AssistedTreeFelling.showMessage(nil, 'x')")
-    check(game.ev("#notifications") == 1, "FELL-050 nothing without a mission")
+          and game.ev("notifications[1].text") == "hello", "FELL-052 a critical in-game notification")
+    game.run("g_currentMission.addIngameNotification = nil; AssistedTreeFelling.showNotification('x')")
+    check(game.ev("#notifications") == 1, "FELL-052 nothing when the mission can't show notifications")
+    game.run("g_currentMission = nil; AssistedTreeFelling.showNotification('x')")
+    check(game.ev("#notifications") == 1, "FELL-052 nothing without a mission")
+
+
+@test
+def message_goes_to_the_player_operating_the_vehicle():
+    en = mod_texts("en")["atf_message_notDown"]
+    game = new_game()
+    game.run("v = rottne(); remote = newConnection(false); v.getOwnerConnection = function() return remote end; "
+             "AssistedTreeFelling.showMessage(v, 'atf_message_notDown')")
+    check(game.ev("#remote.sent") == 1 and game.ev("getmetatable(remote.sent[1]).__index == ATFMessageEvent")
+          and game.ev("remote.sent[1].key") == "atf_message_notDown" and game.ev("#notifications") == 0,
+          "FELL-051 on the server, a player on another machine gets an ATFMessageEvent with the key; nothing shows here")
+    cases = {
+        "the host's own vehicle (local connection)": "loc = newConnection(false, true); "
+                                                    "v.getOwnerConnection = function() return loc end",
+        "no owner connection": "v.getOwnerConnection = function() return nil end",
+        "no getOwnerConnection": "v.getOwnerConnection = nil",
+        "not the server": "v.isServer = false; v.getOwnerConnection = function() return remote end",
+    }
+    for what, code in cases.items():
+        game.run("notifications = {}; remote.sent = {}; " + code + "; AssistedTreeFelling.showMessage(v, 'atf_message_notDown')")
+        check(game.ev("#notifications") == 1 and game.ev("notifications[1].text") == en and game.ev("#remote.sent") == 0,
+              f"FELL-051 {what}: the message shows on this machine, as the key's text: {game.ev('notifications[1] and notifications[1].text')}")
+    game.run("loc.sent = loc.sent or {}")
+    check(game.ev("#loc.sent") == 0, "FELL-051 nothing is sent to the local connection")
+    de = new_game(language="de")
+    de.run("AssistedTreeFelling.showMessage(nil, 'atf_message_notDown')")
+    check(de.ev("notifications[1].text") == mod_texts("de")["atf_message_notDown"] != en,
+          "FELL-051 in this game's language (German)")
